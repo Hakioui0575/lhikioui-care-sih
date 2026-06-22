@@ -119,7 +119,7 @@ if st.session_state["utilisateur_connecte"] == False:
             
             if bouton_connexion:
                 try:
-                    df_personnel = pd.read_csv("personnel.csv")
+                    df_personnel = pd.read_csv("Data/personnel.csv")
                     utilisateur = df_personnel[(df_personnel['Identifiant'] == identifiant_saisi) & (df_personnel['Mot_de_passe'] == mot_de_passe_saisi)]
                     
                     if not utilisateur.empty:
@@ -134,19 +134,14 @@ if st.session_state["utilisateur_connecte"] == False:
                     st.error(":material/warning: Base de registre 'personnel.csv' inaccessible.")
 
 # ==========================================
-# 3. L'INTÉRIEUR DE L'HÔPITAL (Si accès autorisé)
-# ==========================================
-# ... (le reste de ton code avec le 'else:' reste exactement pareil)
-
-# ==========================================
-# 3. L'INTÉRIEUR DE L'HÔPITAL (Si accès autorisé)
+# 3. LE SIH (Affichage des pages selon le rôle)
 # ==========================================
 else:
     # --- MENU DE NAVIGATION LATÉRAL ---
     with st.sidebar:
         # Logo de l'hôpital en haut de la barre
         try:
-            st.image("hopitalh.png", use_container_width=True)
+            st.image("assets/hopitalh.png", use_container_width=True)
         except:
             st.markdown("<h2 style='text-align: center; color: #2E7D32;'>LHIKIAOUI CARE</h2>", unsafe_allow_html=True)
         

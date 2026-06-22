@@ -8,7 +8,7 @@ def afficher_page():
     st.title(":material/analytics: Tableau de Bord Analytique")
     st.markdown("Analyse visuelle et indicateurs clés de performance (KPIs).")
 
-    fichier_csv = "base_patients.csv"
+    fichier_csv = "Data/base_patients.csv"
 
     # Sécurité : Vérifier si le fichier existe
     if not os.path.exists(fichier_csv) or os.stat(fichier_csv).st_size == 0:

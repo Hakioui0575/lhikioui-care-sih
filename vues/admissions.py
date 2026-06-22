@@ -8,7 +8,7 @@ def afficher_page():
     st.title(":material/person_add: Gestion des Admissions")
     st.markdown("Veuillez renseigner les informations cliniques et administratives du patient.")
 
-    fichier_patients = "base_patients.csv"
+    fichier_patients = "Data/base_patients.csv"
 
     # Définition de TOUTES les colonnes nécessaires pour le dossier et l'IA
     colonnes = [

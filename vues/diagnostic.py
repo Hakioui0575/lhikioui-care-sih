@@ -12,10 +12,10 @@ def generer_pdf_professionnel(patient, module, prediction, probabilite):
     
     # En-tête : Logo et Titre
     try:
-        pdf.image("monlogo.png", x=10, y=10, w=35)
+        pdf.image("assets/monlogo.png", x=10, y=10, w=35)
     except:
         pdf.set_font('Arial', 'B', 12)
-        pdf.text(10, 20, "HÔPITAL LHIKIAOUI")
+        pdf.text(10, 20, "HÔPITAL LHIKIOUI")
     
     pdf.set_text_color(46, 125, 50) # Vert Médical
     pdf.set_font('Arial', 'B', 16)
@@ -75,12 +75,12 @@ def generer_pdf_professionnel(patient, module, prediction, probabilite):
 
 # --- 2. FONCTION PRINCIPALE DE LA PAGE ---
 def afficher_page():
-    st.image("IA.jpg", use_container_width=True)
+    st.image("assets/IA.jpg", use_container_width=True)
     
     st.title(":material/psychology: Centre de Diagnostic IA")
     st.markdown("<p style='color: #666; font-size: 18px;'>Analyse prédictive et aide à la décision clinique.</p>", unsafe_allow_html=True)
 
-    fichier_patients = "base_patients.csv"
+    fichier_patients =  "Data/base_patients.csv"
 
     if not os.path.exists(fichier_patients) or os.stat(fichier_patients).st_size == 0:
         st.warning(":material/warning: Aucun dossier patient trouvé. Veuillez enregistrer un patient aux Admissions.")
@@ -122,7 +122,7 @@ def afficher_page():
     if "Diabète" in module_choisi:
         module_nom = "Dépistage Diabète"
         if st.button(":material/play_circle: Lancer l'analyse Diabète"):
-            data = pd.read_csv("diabetes.csv")
+            data = pd.read_csv("Data/diabetes.csv")
             model = RandomForestClassifier(n_estimators=100, random_state=42).fit(data[['Glucose', 'BMI']], data['Outcome'])
             input_ia = pd.DataFrame([[donnees_patient['Glucose'], donnees_patient['IMC']]], columns=['Glucose', 'BMI'])
             prediction = model.predict(input_ia)
@@ -137,7 +137,7 @@ def afficher_page():
         module_nom = "Risque Cardiovasculaire"
         rythme = st.slider("Rythme Cardiaque au repos (bpm) :", 40, 180, 75)
         if st.button(":material/play_circle: Lancer l'analyse Cardio"):
-            data = pd.read_csv("cardio.csv")
+            data = pd.read_csv("Data/cardio.csv")
             model = RandomForestClassifier(n_estimators=100, random_state=42).fit(data[['Age', 'Tension', 'Cholesterol', 'Rythme_Cardiaque_Repos']], data['Risque_Cardio'])
             input_ia = pd.DataFrame([[donnees_patient['Âge'], donnees_patient['Tension'], donnees_patient['Cholesterol'], rythme]], columns=['Age', 'Tension', 'Cholesterol', 'Rythme_Cardiaque_Repos'])
             prediction = model.predict(input_ia)
@@ -146,7 +146,7 @@ def afficher_page():
     elif "Rénale" in module_choisi:
         module_nom = "Fonction Rénale"
         if st.button(":material/play_circle: Lancer l'analyse Rénale"):
-            data = pd.read_csv("rein.csv")
+            data = pd.read_csv("Data/rein.csv")
             model = RandomForestClassifier(n_estimators=100, random_state=42).fit(data[['Age', 'Tension', 'Creatinine', 'eGFR']], data['Risque_Renal'])
             input_ia = pd.DataFrame([[donnees_patient['Âge'], donnees_patient['Tension'], donnees_patient['Creatinine'], donnees_patient['eGFR']]], columns=['Age', 'Tension', 'Creatinine', 'eGFR'])
             prediction = model.predict(input_ia)
@@ -159,11 +159,11 @@ def afficher_page():
         
         res_text = "RISQUE ÉLEVÉ" if prediction[0] == 1 else "SANS ANOMALIE"
         res_color = "#d32f2f" if prediction[0] == 1 else "#2e7d32"
-        
+    
         with st.container(border=True):
             col_l, col_r = st.columns([1, 2])
             with col_l:
-                try: st.image("monlogo.png", width=120)
+                try: st.image("assets/monlogo.png", width=120)
                 except: st.markdown("### LOGO")
             with col_r:
                 st.markdown(f"<div style='text-align: right;'><h2 style='color: #1B5E20; margin:0;'>HÔPITAL LHIKIAOUI CARE</h2><p style='margin:0;'>Unité de Santé Numérique</p><p style='margin:0;'>{datetime.date.today().strftime('%d/%m/%Y')}</p></div>", unsafe_allow_html=True)
